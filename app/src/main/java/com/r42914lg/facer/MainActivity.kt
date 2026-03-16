@@ -19,6 +19,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var detector: FaceDetector
     private lateinit var cameraExecutor: ExecutorService
+    private lateinit var analyzer: MoondreamAnalyzer
 
     private var frameSkip = 0  // process every 3rd frame
 
@@ -40,6 +41,12 @@ class MainActivity : AppCompatActivity() {
             startCamera()
         } else {
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), 100)
+        }
+
+        analyzer = MoondreamAnalyzer(this)
+        if (!analyzer.init()) {
+            // model not present — handle download flow later
+            Log.w("Moondream", "Model not loaded")
         }
     }
 
