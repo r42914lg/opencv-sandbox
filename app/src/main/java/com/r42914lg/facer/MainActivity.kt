@@ -50,7 +50,7 @@ class MainActivity : AppCompatActivity() {
             val cameraProvider = cameraProviderFuture.get()
 
             val preview = Preview.Builder().build().also {
-                it.setSurfaceProvider(binding.previewView.surfaceProvider)
+                it.surfaceProvider = binding.previewView.surfaceProvider
             }
 
             val imageAnalysis = ImageAnalysis.Builder()
@@ -65,7 +65,7 @@ class MainActivity : AppCompatActivity() {
             cameraProvider.unbindAll()
             cameraProvider.bindToLifecycle(
                 this,
-                CameraSelector.DEFAULT_FRONT_CAMERA,
+                CameraSelector.DEFAULT_BACK_CAMERA,
                 preview,
                 imageAnalysis
             )
@@ -90,9 +90,11 @@ class MainActivity : AppCompatActivity() {
 
         imageProxy.close()
 
-        // Detect on background thread (already on cameraExecutor)
-        val raw = detector.detectFaces(yBytes, width, height)
-        val rects = detector.parseRects(raw)
+        val rotation = imageProxy.imageInfo.rotationDegrees
+        val (rotatedBytes, rotatedWidth, rotatedHeight) = detector.rotateBitmap(yBytes, width, height, rotation)
+
+        val raw = detector.detectFaces(rotatedBytes, rotatedWidth, rotatedHeight, rotation)
+        val rects = detector.parseRects(raw, width, height, rotation)
 
         // Update overlay on main thread
         runOnUiThread {
