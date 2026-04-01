@@ -8,15 +8,9 @@ import java.nio.ByteBuffer
 import androidx.core.graphics.createBitmap
 
 class FaceDetector(private val context: Context) {
-
-    companion object {
-        init { System.loadLibrary("facer") }
-    }
-
     private external fun initClassifierFromPath(cascadePath: String): Boolean
     external fun detectFaces(yuvData: ByteArray, width: Int, height: Int, rotation: Int): IntArray
 
-    // CascadeClassifier needs a real file path — copy asset to cache dir
     fun init(): Boolean {
         val cascadeFile = File(context.cacheDir, "haarcascade_frontalface_default.xml")
 
@@ -81,5 +75,9 @@ class FaceDetector(private val context: Context) {
         val newHeight = if (degrees % 180 != 0) width  else height
 
         return Triple(outBytes, newWidth, newHeight)
+    }
+
+    companion object {
+        init { System.loadLibrary("facer") }
     }
 }

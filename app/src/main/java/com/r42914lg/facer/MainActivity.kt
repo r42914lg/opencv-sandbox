@@ -1,7 +1,9 @@
 package com.r42914lg.facer
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
@@ -9,17 +11,27 @@ import androidx.camera.core.*
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.createBitmap
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
+import com.r42914lg.facer.ModelDownloadWorker.Companion.MODEL_NAME
+import com.r42914lg.facer.ModelDownloadWorker.Companion.PROJ_NAME
 import com.r42914lg.facer.databinding.ActivityMainBinding
+import java.io.File
+import java.io.FileOutputStream
 import java.nio.ByteBuffer
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var detector: FaceDetector
     private lateinit var cameraExecutor: ExecutorService
-    private lateinit var analyzer: MoondreamAnalyzer
+    private lateinit var analyzer: NcnnAnalyzer
+    private val inferenceExecutor = Executors.newSingleThreadExecutor()
+    private val inferenceRunning = AtomicBoolean(false)
 
     private var frameSkip = 0  // process every 3rd frame
 
@@ -43,11 +55,8 @@ class MainActivity : AppCompatActivity() {
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), 100)
         }
 
-        analyzer = MoondreamAnalyzer(this)
-        if (!analyzer.init()) {
-            // model not present — handle download flow later
-            Log.w("Moondream", "Model not loaded")
-        }
+        analyzer = NcnnAnalyzer(this)
+        analyzer.init()
     }
 
     private fun startCamera() {
@@ -103,9 +112,27 @@ class MainActivity : AppCompatActivity() {
         val raw = detector.detectFaces(rotatedBytes, rotatedWidth, rotatedHeight, rotation)
         val rects = detector.parseRects(raw, width, height, rotation)
 
-        // Update overlay on main thread
         runOnUiThread {
             binding.overlayView.updateFaces(rects, width, height)
+        }
+
+        if (rects.isNotEmpty()) {
+            if (inferenceRunning.compareAndSet(false, true)) {
+            inferenceExecutor.execute {
+                try {
+                    val result = analyzer.analyze(
+                        rotatedBytes,
+                        rotatedWidth,
+                        rotatedHeight,
+                    )
+                    println(">>> $result")
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                } finally {
+                    inferenceRunning.set(false)
+                }
+            }
+        }
         }
     }
 

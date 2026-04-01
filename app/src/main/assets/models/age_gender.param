@@ -1,0 +1,163 @@
+7767517
+161 200
+Input                    in0                      0 1 in0
+Split                    splitncnn_0              1 2 in0 1 2
+Convolution              convrelu_0               1 1 2 3 0=32 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=864 9=1
+Pooling                  avgpool2d_0              1 1 3 4 0=1 1=2 11=2 12=2 13=0 2=2 3=0 5=1 6=1
+Split                    splitncnn_1              1 2 4 5 6
+Convolution              convrelu_1               1 1 6 7 0=32 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=9216 9=1
+Pooling                  avgpool2d_1              1 1 7 8 0=1 1=2 11=2 12=2 13=0 2=2 3=0 5=1 6=1
+Split                    splitncnn_2              1 2 8 9 10
+Convolution              convrelu_2               1 1 10 11 0=32 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=9216 9=1
+Pooling                  avgpool2d_2              1 1 11 12 0=1 1=2 11=2 12=2 13=0 2=2 3=0 5=1 6=1
+Convolution              convrelu_3               1 1 12 13 0=32 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=9216 9=1
+Convolution              conv_11                  1 1 1 14 0=16 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=432
+TanH                     tanh_70                  1 1 14 15
+Pooling                  maxpool2d_42             1 1 15 16 0=0 1=2 11=2 12=2 13=0 2=2 3=0 5=1
+Split                    splitncnn_3              1 2 16 17 18
+Convolution              conv_12                  1 1 18 19 0=16 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=2304
+TanH                     tanh_71                  1 1 19 20
+Pooling                  maxpool2d_43             1 1 20 21 0=0 1=2 11=2 12=2 13=0 2=2 3=0 5=1
+Split                    splitncnn_4              1 2 21 22 23
+Convolution              conv_13                  1 1 23 24 0=16 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=2304
+TanH                     tanh_72                  1 1 24 25
+Pooling                  maxpool2d_44             1 1 25 26 0=0 1=2 11=2 12=2 13=0 2=2 3=0 5=1
+Convolution              conv_14                  1 1 26 27 0=16 1=3 11=3 12=1 13=1 14=1 2=1 3=1 4=1 5=1 6=2304
+TanH                     tanh_73                  1 1 27 28
+Convolution              convrelu_4               1 1 5 29 0=10 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=320 9=1
+Pooling                  avgpool2d_3              1 1 29 30 0=1 1=8 11=8 12=8 13=0 2=8 3=0 5=1 6=1
+Convolution              convrelu_5               1 1 9 31 0=10 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=320 9=1
+Pooling                  avgpool2d_4              1 1 31 32 0=1 1=4 11=4 12=4 13=0 2=4 3=0 5=1 6=1
+Convolution              convrelu_6               1 1 13 33 0=10 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=320 9=1
+Convolution              convrelu_7               1 1 17 34 0=10 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=160 9=1
+Pooling                  avgpool2d_5              1 1 34 35 0=1 1=8 11=8 12=8 13=0 2=8 3=0 5=1 6=1
+Convolution              convrelu_8               1 1 22 36 0=10 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=160 9=1
+Pooling                  avgpool2d_6              1 1 36 37 0=1 1=4 11=4 12=4 13=0 2=4 3=0 5=1 6=1
+Convolution              convrelu_9               1 1 28 38 0=10 1=1 11=1 12=1 13=1 14=0 2=1 3=1 4=0 5=1 6=160 9=1
+Reshape                  reshape_80               1 1 30 39 0=160
+Split                    splitncnn_5              1 2 39 40 41
+Reshape                  reshape_81               1 1 32 42 0=160
+Split                    splitncnn_6              1 2 42 43 44
+Reshape                  reshape_82               1 1 33 45 0=640
+Split                    splitncnn_7              1 2 45 46 47
+Reshape                  reshape_83               1 1 35 48 0=160
+Split                    splitncnn_8              1 2 48 49 50
+Reshape                  reshape_84               1 1 37 51 0=160
+Split                    splitncnn_9              1 2 51 52 53
+Reshape                  reshape_85               1 1 38 54 0=640
+Split                    splitncnn_10             1 2 54 55 56
+BinaryOp                 mul_0                    2 1 40 49 57 0=2
+InnerProduct             linear_21                1 1 57 58 0=1 1=1 2=160
+TanH                     tanh_74                  1 1 58 59
+BinaryOp                 mul_1                    2 1 43 52 60 0=2
+InnerProduct             linear_22                1 1 60 61 0=1 1=1 2=160
+TanH                     tanh_75                  1 1 61 62
+Split                    splitncnn_11             1 2 62 63 64
+BinaryOp                 mul_2                    2 1 46 55 65 0=2
+InnerProduct             linear_23                1 1 65 66 0=1 1=1 2=640
+TanH                     tanh_76                  1 1 66 67
+Split                    splitncnn_12             1 3 67 68 69 70
+InnerProduct             fcrelu_0                 1 1 41 71 0=3 1=1 2=480 9=1
+InnerProduct             fcrelu_1                 1 1 50 72 0=3 1=1 2=480 9=1
+BinaryOp                 mul_3                    2 1 71 72 73 0=2
+Split                    splitncnn_13             1 2 73 74 75
+InnerProduct             fcrelu_2                 1 1 44 76 0=3 1=1 2=480 9=1
+InnerProduct             fcrelu_3                 1 1 53 77 0=3 1=1 2=480 9=1
+BinaryOp                 mul_4                    2 1 76 77 78 0=2
+Split                    splitncnn_14             1 2 78 79 80
+InnerProduct             fcrelu_4                 1 1 47 81 0=3 1=1 2=1920 9=1
+InnerProduct             fcrelu_5                 1 1 56 82 0=3 1=1 2=1920 9=1
+BinaryOp                 mul_5                    2 1 81 82 83 0=2
+Split                    splitncnn_15             1 2 83 84 85
+InnerProduct             fcrelu_6                 1 1 75 86 0=6 1=1 2=18 9=1
+InnerProduct             fcrelu_7                 1 1 86 87 0=3 1=1 2=18 9=1
+InnerProduct             fcrelu_8                 1 1 80 88 0=6 1=1 2=18 9=1
+InnerProduct             fcrelu_9                 1 1 88 89 0=3 1=1 2=18 9=1
+InnerProduct             fcrelu_10                1 1 85 90 0=6 1=1 2=18 9=1
+InnerProduct             fcrelu_11                1 1 90 91 0=3 1=1 2=18 9=1
+InnerProduct             fcrelu_12                1 1 74 92 0=6 1=1 2=18 9=1
+InnerProduct             linear_37                1 1 92 93 0=3 1=1 2=18
+TanH                     tanh_77                  1 1 93 94
+InnerProduct             fcrelu_13                1 1 79 95 0=6 1=1 2=18 9=1
+InnerProduct             linear_39                1 1 95 96 0=3 1=1 2=18
+TanH                     tanh_78                  1 1 96 97
+InnerProduct             fcrelu_14                1 1 84 98 0=6 1=1 2=18 9=1
+InnerProduct             linear_41                1 1 98 99 0=3 1=1 2=18
+TanH                     tanh_79                  1 1 99 100
+Slice                    unbind_0                 1 3 91 101 102 103 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_86               1 1 103 104 0=1
+Reshape                  reshape_87               1 1 102 105 0=1
+Reshape                  reshape_88               1 1 101 106 0=1
+Split                    splitncnn_16             1 2 106 107 108
+Slice                    unbind_1                 1 3 100 109 110 111 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_89               1 1 111 112 0=1
+Reshape                  reshape_90               1 1 110 113 0=1
+Reshape                  reshape_91               1 1 109 114 0=1
+BinaryOp                 add_6                    1 1 112 115 0=0 1=1 2=2.0
+BinaryOp                 mul_7                    2 1 115 104 116 0=2
+BinaryOp                 add_8                    1 1 113 117 0=0 1=1 2=1.0
+BinaryOp                 mul_9                    2 1 117 105 118 0=2
+BinaryOp                 mul_10                   2 1 114 107 119 0=2
+BinaryOp                 mul_11                   1 1 108 120 0=2 1=1 2=0.0
+BinaryOp                 add_12                   2 1 120 119 121 0=0
+BinaryOp                 add_13                   2 1 121 118 122 0=0
+BinaryOp                 add_14                   2 1 122 116 123 0=0
+ExpandDims               unsqueeze_105            1 1 123 124 -23303=1,1
+Slice                    unbind_2                 1 3 89 125 126 127 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_92               1 1 127 128 0=1
+Reshape                  reshape_93               1 1 126 129 0=1
+Reshape                  reshape_94               1 1 125 130 0=1
+Split                    splitncnn_17             1 2 130 131 132
+Slice                    unbind_3                 1 3 97 133 134 135 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_95               1 1 135 136 0=1
+Reshape                  reshape_96               1 1 134 137 0=1
+Reshape                  reshape_97               1 1 133 138 0=1
+BinaryOp                 add_15                   1 1 136 139 0=0 1=1 2=2.0
+BinaryOp                 mul_16                   2 1 139 128 140 0=2
+BinaryOp                 add_17                   1 1 137 141 0=0 1=1 2=1.0
+BinaryOp                 mul_18                   2 1 141 129 142 0=2
+BinaryOp                 mul_19                   2 1 138 131 143 0=2
+BinaryOp                 mul_20                   1 1 132 144 0=2 1=1 2=0.0
+BinaryOp                 add_21                   2 1 144 143 145 0=0
+BinaryOp                 add_22                   2 1 145 142 146 0=0
+BinaryOp                 add_23                   2 1 146 140 147 0=0
+ExpandDims               unsqueeze_106            1 1 147 148 -23303=1,1
+Slice                    unbind_4                 1 3 87 149 150 151 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_98               1 1 151 152 0=1
+Reshape                  reshape_99               1 1 150 153 0=1
+Reshape                  reshape_100              1 1 149 154 0=1
+Split                    splitncnn_18             1 2 154 155 156
+Slice                    unbind_5                 1 3 94 157 158 159 -23300=3,-233,-233,-233 1=0
+Reshape                  reshape_101              1 1 159 160 0=1
+Reshape                  reshape_102              1 1 158 161 0=1
+Reshape                  reshape_103              1 1 157 162 0=1
+BinaryOp                 add_24                   1 1 160 163 0=0 1=1 2=2.0
+BinaryOp                 mul_25                   2 1 163 152 164 0=2
+BinaryOp                 add_26                   1 1 161 165 0=0 1=1 2=1.0
+BinaryOp                 mul_27                   2 1 165 153 166 0=2
+BinaryOp                 mul_28                   2 1 162 155 167 0=2
+BinaryOp                 mul_29                   1 1 156 168 0=2 1=1 2=0.0
+BinaryOp                 add_30                   2 1 168 167 169 0=0
+BinaryOp                 add_31                   2 1 169 166 170 0=0
+BinaryOp                 add_32                   2 1 170 164 171 0=0
+ExpandDims               unsqueeze_107            1 1 171 172 -23303=1,1
+BinaryOp                 add_33                   1 1 59 173 0=0 1=1 2=1.0
+BinaryOp                 mul_34                   1 1 173 174 0=2 1=1 2=3.0
+BinaryOp                 add_35                   1 1 63 175 0=0 1=1 2=1.0
+Split                    splitncnn_19             1 2 175 176 177
+BinaryOp                 mul_36                   1 1 176 178 0=2 1=1 2=3.0
+Split                    splitncnn_20             1 2 178 179 180
+BinaryOp                 add_37                   1 1 68 181 0=0 1=1 2=1.0
+Split                    splitncnn_21             1 3 181 182 183 184
+BinaryOp                 mul_38                   1 1 182 185 0=2 1=1 2=3.0
+Split                    splitncnn_22             1 3 185 186 187 188
+BinaryOp                 mul_39                   2 1 186 179 189 0=2
+Split                    splitncnn_23             1 2 189 190 191
+BinaryOp                 mul_40                   2 1 190 174 192 0=2
+BinaryOp                 div_41                   2 1 172 192 193 0=3
+BinaryOp                 div_47                   2 1 148 191 194 0=3
+BinaryOp                 div_50                   2 1 124 188 195 0=3
+BinaryOp                 add_51                   2 1 195 194 196 0=0
+BinaryOp                 add_52                   2 1 196 193 197 0=0
+BinaryOp                 mul_53                   1 1 197 198 0=2 1=1 2=101.0
+Squeeze                  squeeze_104              1 1 198 out0 -23303=1,0
