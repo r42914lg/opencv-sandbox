@@ -39,6 +39,7 @@ fun CameraPreview(
     var rectangleData: Triple<Int, Int, List<Rect>> by remember {
         mutableStateOf(Triple(0,0, listOf()))
     }
+    var age: String by remember { mutableStateOf("") }
 
     fun processFrame(imageProxy: ImageProxy) {
         if (frameSkip++ % 3 != 0) {
@@ -72,7 +73,7 @@ fun CameraPreview(
                             rotatedWidth,
                             rotatedHeight,
                         )
-                        println(">>> $result")
+                        age = result
                     } catch (e: Exception) {
                         e.printStackTrace()
                     } finally {
@@ -121,6 +122,7 @@ fun CameraPreview(
             rectangleData.first,
             rectangleData.second,
             rectangleData.third,
+            age,
             modifier = Modifier.fillMaxSize(),
         )
     }
