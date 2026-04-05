@@ -1,42 +1,34 @@
 package com.r42914lg.facer
 
-import android.content.Context
-import android.graphics.*
-import android.util.AttributeSet
-import android.view.View
+import android.graphics.Rect
+import androidx.compose.foundation.Canvas
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 
-class FaceOverlayView @JvmOverloads constructor(
-    context: Context, attrs: AttributeSet? = null
-) : View(context, attrs) {
+@Composable
+fun FaceOverlay(
+    frameWidth: Int,
+    frameHeight: Int,
+    faceRects: List<Rect>,
+    modifier: Modifier = Modifier
+) {
+    Canvas(modifier = modifier) {
+        val scaleX = size.width / frameWidth
+        val scaleY = size.height / frameHeight
 
-    private val paint = Paint().apply {
-        color = Color.GREEN
-        style = Paint.Style.STROKE
-        strokeWidth = 4f
-        isAntiAlias = true
-    }
-
-    private var faceRects: List<Rect> = emptyList()
-    private var scaleX = 1f
-    private var scaleY = 1f
-
-    fun updateFaces(rects: List<Rect>, frameWidth: Int, frameHeight: Int) {
-        // Scale detection coords to view size
-        scaleX = width.toFloat()  / frameWidth
-        scaleY = height.toFloat() / frameHeight
-        faceRects = rects
-        invalidate()  // trigger redraw
-    }
-
-    override fun onDraw(canvas: Canvas) {
-        super.onDraw(canvas)
         for (rect in faceRects) {
-            canvas.drawRect(
-                rect.left   * scaleX,
-                rect.top    * scaleY,
-                rect.right  * scaleX,
-                rect.bottom * scaleY,
-                paint
+            drawRect(
+                color = Color.Green,
+                topLeft = Offset(rect.left * scaleX, rect.top * scaleY),
+                size = Size(
+                    width = (rect.right - rect.left) * scaleX,
+                    height = (rect.bottom - rect.top) * scaleY
+                ),
+                style = Stroke(width = 4f)
             )
         }
     }
